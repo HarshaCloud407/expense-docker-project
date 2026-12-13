@@ -57,7 +57,7 @@
 By following these best practices, you can ensure that your Docker containers are secure, efficient, and maintainable.
 
 ## Expense-Docker-Project-Running-Commands.
-# We are using three Docker containers:
+# 1. We are using three Docker containers:
 
 1.MySQL – Database layer.
 
@@ -69,4 +69,12 @@ By following these best practices, you can ensure that your Docker containers ar
 
 ```
 git clone https://github.com/HarshaCloud407/expense-docker-project.git
+```
+```
+cd expense-docker-project
+```
+3. Build the MySQL Docker image
+
+```
+docker build -t hariprasad123456/mysql:4.0.0
 ```
