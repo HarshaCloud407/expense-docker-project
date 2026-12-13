@@ -57,3 +57,16 @@
 By following these best practices, you can ensure that your Docker containers are secure, efficient, and maintainable.
 
 ## Expense-Docker-Project-Running-Commands.
+# We are using three Docker containers:
+
+1.MySQL – Database layer.
+
+2.Backend (Node.js) – Application/business logic layer.
+
+3.Frontend (NGINX) – User interface layer.
+
+# 2. Clone the GitHub repository
+
+```
+git clone https://github.com/HarshaCloud407/expense-docker-project.git
+```
