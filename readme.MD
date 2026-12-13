@@ -65,7 +65,7 @@ By following these best practices, you can ensure that your Docker containers ar
 
 3.Frontend (NGINX) – User interface layer.
 
-# 2. Clone the GitHub repository
+2. Clone the GitHub repository
 
 ```
 git clone https://github.com/HarshaCloud407/expense-docker-project.git
@@ -76,5 +76,60 @@ cd expense-docker-project
 3. Build the MySQL Docker image
 
 ```
-docker build -t hariprasad123456/mysql:4.0.0
+docker build -t hariprasad123456/mysql:4.0.0 .
+```
+```
+cd ../backend
+```
+. Build the Backend Docker image
+```
+docker build -t hariprasad123456/backend:4.0.0 .
+```
+```
+cd ../frontend
+```
+5. Build the Frontend Docker image
+```
+docker build -t hariprasad123456/frontend:4.0.0 .
+```
+6. Create a Docker network
+```
+docker network create expense
+docker network ls
+```
+7. Run the MySQL container
+```
+docker run -d --name mysql --network expense hariprasad123456/mysql:4.0.0
+```
+8. Run the Backend container
+```
+docker run -d --name backend --network expense hariprasad123456/backend:4.0.0
+```
+9. Run the Frontend container
+```
+docker run -d --name frontend --network expense -p 80:8080 hariprasad123456/frontend:4.0.0
+```
+10. You can access your application using:
+```
+http://YOUR_SERVER_PUBLIC_IP
+```
+11. Enter Inside Container
+```
+docker exec -it mysql mysql -uroot -pExpenseApp@1
+```
+11. Check available databases
+```
+SHOW DATABASES;
+```
+12. Select the transactions database
+```
+USE transactions;
+```
+13. Display tables
+```
+SHOW TABLES;
+```
+14. Retrieve transaction records
+```
+SELECT * FROM transactions;
 ```
