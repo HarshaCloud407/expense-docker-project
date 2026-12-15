@@ -176,7 +176,80 @@ Creates a new Nginx container using the same host directory to access previously
 ```
 docker run -d -v /home/ubuntu/nginx-data:/usr/share/nginx/html -p 80:80 nginx
 ```
+Lists all currently running containers.
+```
+docker ps
+```
+Opens an interactive Bash shell inside the specified container.
+```
 Creates volume.html in the current host directory.
 ```
 echo "<h1>this is from host storage</h1>" > volume.html
+```
+Opens an interactive Bash shell inside the specified container.
+```
+docker exec -it 3824 bash
+```
+Creates a named Docker volume called nginx-html.
+```
+docker volume create nginx-html
+```
+Lists all Docker volumes available on the host.
+```
+docker volume ls
+```
+Displays detailed information about the named Docker volume, including its mount point.
+```
+docker inspect nginx-html
+```
+Forcefully stops and removes the specified container.
+```
+docker rm -f 3824
+```
+Starts an Nginx container and mounts the named volume to the Nginx HTML directory.
+```
+docker run -d -v nginx-html:/usr/share/nginx/html -p 80:80 nginx
+```
+Displays running containers.
+```
+docker ps
+```
+Forcefully stops and removes the specified container while retaining the named volume.
+```
+docker rm -f container-id
+```
+Git repo code you have to clone.
+```
+git clone https://github.com/HarshaCloud407/expense-docker-project.git
+```
+change directory.
+```
+cd /expense-docker-project
+```
+Creates and starts all services defined in the Docker Compose file in detached mode.
+```
+docker compose up -d
+```
+Connects to the MySQL database inside the specified running container using the root username and password.
+```
+docker exec -it e7bf655 mysql -uroot -pExpenseApp@1
+```
+Displays all databases available in MySQL commands fallow one to one.
+```
+SHOW DATABASES;
+USE transactions;
+SHOW TABLES;
+SELECT * FROM transactions;
+```
+Stops and removes Compose containers and networks; named volumes are retained by default unless -v is specified.
+```
+docker compose down
+```
+again starts all services defined in the Docker Compose file in detached mode.
+```
+docker compose up -d
+```
+Access application Insert data and check it.
+```
+http://Public-IP
 ```
