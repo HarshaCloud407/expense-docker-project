@@ -133,3 +133,50 @@ SHOW TABLES;
 ```
 SELECT * FROM transactions;
 ```
+
+# Docker Volumes
+1. Docker Volumes – Introduction
+- Containers are ephemeral: Containers are temporary; when a container is removed, its internal data is lost.
+- Data persistence: Docker volumes help preserve data even after containers are deleted.
+- Volume mounting: Mounts storage from the host machine into the container.
+- Mount syntax: host_path:container_path
+# 2. Types of Docker Volumes
+  1. Unnamed Volume: A volume created automatically by Docker without a user-defined name.
+  2. Named Volume: A volume created with a specific name and managed by Docker.
+ Creating Directory.
+```
+  mkdir nginx-data
+```
+Change Directory.
+```
+cd nginx-data
+```
+Runs an Nginx container in detached mode and mounts the host directory to the container's web root.
+```
+docker run -d -v /home/ubuntu/nginx-data:/usr/share/nginx/html -p 80:80 nginx
+```
+Opens an interactive Bash shell inside the running container.
+```
+docker exec -it container-id bash
+```
+Navigates to the Nginx HTML directory inside the container.
+```
+cd /usr/share/nginx/html
+```
+Creates an HTML file inside the container, which is also stored on the host because of the bind mount.
+```
+echo "<h1>this is from host storage</h1>" > hello.html
+exit
+```
+Forcefully stops and removes the container without deleting the host-mounted data.
+```
+docker rm -f aefd
+```
+Creates a new Nginx container using the same host directory to access previously stored data.
+```
+docker run -d -v /home/ubuntu/nginx-data:/usr/share/nginx/html -p 80:80 nginx
+```
+Creates volume.html in the current host directory.
+```
+echo "<h1>this is from host storage</h1>" > volume.html
+```
